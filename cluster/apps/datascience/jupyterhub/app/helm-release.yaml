@@ -86,7 +86,7 @@ spec:
         #     image: jupyter/datascience-notebook:python-3.8
       storage:
         dynamic:
-          storageClass: nfs-csi
+          storageClass: nfs-ugreen
         extraVolumeMounts:
           - mountPath: /dev/shm
             name: shm-volume

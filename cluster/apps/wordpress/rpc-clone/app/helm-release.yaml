@@ -37,10 +37,10 @@ spec:
       userDatabase:
         name: wordpress
       storage:
-        persistentVolumeClaimName: database-data
+        persistentVolumeClaimName: database-data-ugreen
 
     storage:
-      persistentVolumeClaimName: wordpress-data
+      persistentVolumeClaimName: wordpress-data-ugreen
 
   valuesFrom:
     - targetPath: mariadb.settings.rootPassword
