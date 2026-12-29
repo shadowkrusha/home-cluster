@@ -99,7 +99,7 @@ spec:
   infrastructure:
     annotations:
       external-dns.kubernetes.io/hostname: *hostname
-      metallb.io/loadBalancerIPs: "192.168.86.208"
+      metallb.io/loadBalancerIPs: "192.168.86.200"
   listeners:
     - name: http
       protocol: HTTP

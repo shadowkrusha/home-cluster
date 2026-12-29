@@ -86,25 +86,6 @@ spec:
               - identifier: app
                 port: *port
 
-    ingress:
-      app:
-        enabled: true
-        className: "traefik"
-        annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-production"
-          traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-        hosts:
-          - host: &host "sonarr.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: app
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: "sonar-${SECRET_DOMAIN//./-}-tls"
-
     persistence:
       config:
         enabled: true

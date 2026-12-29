@@ -22,20 +22,7 @@ spec:
   values:
     ingress:
       main:
-        className: traefik
-        annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-production"
-          traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-        enabled: true
-        hosts:
-          - host: &host docmost.${SECRET_DOMAIN}
-            paths:
-              - path: /
-                pathType: Prefix
-        tls:
-          - hosts:
-              - *host
-            secretName: docmost-${SECRET_DOMAIN//./-}-tls
+        enabled: false
 
     docmost:
       mail:
