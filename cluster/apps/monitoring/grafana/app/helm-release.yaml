@@ -130,6 +130,9 @@ spec:
         flux-logs:
           url: https://raw.githubusercontent.com/fluxcd/flux2/main/manifests/monitoring/monitoring-config/dashboards/logs.json
           datasource: Loki
+        recyclarr:
+          url: https://raw.githubusercontent.com/recyclarr/recyclarr/v9.3.0/charts/recyclarr/dashboards/recyclarr.json
+          datasource: Prometheus
 
     # persistence:
     #   config:
