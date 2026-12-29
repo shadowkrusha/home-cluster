@@ -4,4 +4,7 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./namespace.yaml
-  - ./rpc-clone/ks.yaml
+  # - ./rpc-clone/ks.yaml
+  - ./clickwest/ks.yaml
+  - ./printwest/ks.yaml
+  - ./rpc/ks.yaml
