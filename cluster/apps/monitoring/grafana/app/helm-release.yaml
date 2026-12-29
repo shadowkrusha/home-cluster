@@ -75,10 +75,28 @@ spec:
             options:
               path: /var/lib/grafana/dashboards/default
 
+    sidecar:
+      dashboards:
+        enabled: true
+        label: grafana_dashboard
+        labelValue: "1"
+        searchNamespace: ALL
+        folderAnnotation: grafana_folder
+        provider:
+          foldersFromFilesStructure: true
+
     datasources:
       datasources.yaml:
         apiVersion: 1
         datasources:
+          - name: Prometheus
+            type: prometheus
+            access: proxy
+            orgId: 1
+            uid: prometheus
+            url: http://vmsingle-victoria-metrics.monitoring.svc.cluster.local:8428
+            isDefault: true
+            editable: true
           - name: Loki
             type: loki
             access: proxy
@@ -90,13 +108,16 @@ spec:
 
     dashboards:
       default:
-        # Ref: https://grafana.com/grafana/dashboards/13502-minio-dashboard/
-        minio:
-          gnetId: 13502
-          revision: 21
-          datasource: Prometheus
         cert-manager:
           url: https://raw.githubusercontent.com/monitoring-mixins/website/master/assets/cert-manager/dashboards/cert-manager.json
+          datasource: Prometheus
+        cloudflared:
+          gnetId: 17457
+          revision: 6
+          datasource: Prometheus
+        external-dns:
+          gnetId: 15038
+          revision: 3
           datasource: Prometheus
         flux-cluster:
           url: https://raw.githubusercontent.com/fluxcd/flux2/main/manifests/monitoring/monitoring-config/dashboards/cluster.json
@@ -106,7 +127,7 @@ spec:
           datasource: Prometheus
         flux-logs:
           url: https://raw.githubusercontent.com/fluxcd/flux2/main/manifests/monitoring/monitoring-config/dashboards/logs.json
-          datasource: Prometheus
+          datasource: Loki
 
     # persistence:
     #   config:
