@@ -29,33 +29,38 @@ spec:
         containers:
           app:
             image:
-              repository: tzahi12345/youtubedl-material
-              tag: "4.3.2"
+              repository: voc0der/ytdl-material
+              tag: v1.4.5
               pullPolicy: IfNotPresent
             env:
               TZ: "Australia/Perth"
-              UID: "1000"
-              GID: "1000"
+              ytdl_uid: "1000"
+              ytdl_gid: "1000"
+              ytdl_url: "https://ytdl-material.${SECRET_DOMAIN}"
+              ytdl_use_local_db: "true"
+              ytdl_trust_proxy: "1"
             probes:
               liveness: &probes
                 enabled: true
                 custom: true
                 spec:
-                  tcpSocket:
+                  httpGet:
+                    path: /healthz
                     port: &port 17442
-                  periodSeconds: 10
-                  timeoutSeconds: 1
+                  periodSeconds: 15
+                  timeoutSeconds: 5
                   failureThreshold: 3
               readiness: *probes
               startup:
                 enabled: true
                 custom: true
                 spec:
-                  tcpSocket:
+                  httpGet:
+                    path: /healthz
                     port: *port
                   periodSeconds: 5
-                  timeoutSeconds: 1
-                  failureThreshold: 30
+                  timeoutSeconds: 5
+                  failureThreshold: 36
 
     service:
       app:
@@ -92,7 +97,7 @@ spec:
       users:
         existingClaim: ytdl-material-claim-users-ugreen
         globalMounts:
-          - path: /users
+          - path: /app/users
       video:
         existingClaim: ytdl-material-claim-video-ugreen
         globalMounts:
