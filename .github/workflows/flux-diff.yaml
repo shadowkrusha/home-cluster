@@ -34,14 +34,27 @@ jobs:
           path: ${{ matrix.path }}
           resource: ${{ matrix.resource }}
 
+      - name: Prepare comment
+        id: prepare
+        run: |
+          if [ -s diff.patch ]; then
+            {
+              echo '```diff'
+              head -c 60000 diff.patch
+              if [ "$(wc -c < diff.patch)" -gt 60000 ]; then
+                printf '\n... (diff truncated; see workflow logs for full output)\n'
+              fi
+              echo '```'
+            } > comment.md
+            echo "has_diff=true" >> "${GITHUB_OUTPUT}"
+          else
+            echo "has_diff=false" >> "${GITHUB_OUTPUT}"
+          fi
+
       - name: Add comment
         uses: mshick/add-pr-comment@ec328af66588ab8f77cdeb2c264f14aba45bbf59 # v3
-        if: ${{ steps.diff.outputs.diff != '' }}
+        if: ${{ steps.prepare.outputs.has_diff == 'true' }}
         with:
-          # repo-token: ${{ steps.generate-token.outputs.token }}
           message-id: ${{ matrix.path }}/${{ matrix.resource }}
           message-failure: Diff was not successful
-          message: |
-            ```diff
-            ${{ steps.diff.outputs.diff }}
-            ```
+          message-path: comment.md
