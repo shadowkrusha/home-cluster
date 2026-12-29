@@ -1,10 +1,11 @@
 ---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./namespace.yaml
-  - grafana
-  - influxdb
-  - influxdb2
-  - loki
+  - ./grafana/ks.yaml
+  - ./influxdb/ks.yaml
+  - ./influxdb2/ks.yaml
+  - ./loki/ks.yaml
   # - starboard

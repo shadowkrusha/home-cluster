@@ -6,6 +6,4 @@ metadata:
   namespace: flux-system
 data:
   NAS_ADDR: "192.168.86.150"
-  #
   METALLB_LB_RANGE: 192.168.86.200-192.168.86.219
-  INGRESS_NGINX_LB: 192.168.86.200
