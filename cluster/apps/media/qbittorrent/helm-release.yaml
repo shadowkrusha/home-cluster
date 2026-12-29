@@ -74,7 +74,8 @@ spec:
       bittorrent:
         enabled: true
         type: LoadBalancer
-        externalIPs: ["192.168.86.205"]
+        annotations:
+          metallb.io/loadBalancerIPs: "192.168.86.206"
         externalTrafficPolicy: Local
         ports:
           bittorrent-tcp:

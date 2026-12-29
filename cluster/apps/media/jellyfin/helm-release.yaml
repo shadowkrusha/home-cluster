@@ -68,7 +68,8 @@ spec:
       app:
         controller: jellyfin
         type: LoadBalancer
-        externalIPs: ["192.168.86.202"]
+        annotations:
+          metallb.io/loadBalancerIPs: "192.168.86.202"
         externalTrafficPolicy: Local
         ports:
           http:
@@ -81,13 +82,6 @@ spec:
         annotations:
           cert-manager.io/cluster-issuer: "letsencrypt-production"
           traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-        # hosts:
-        #   - host: &host "jellyfin.${SECRET_DOMAIN}"
-        #     paths:
-        #       - path: /
-        #         service:
-        #           name: app
-        #           port: http
         hosts:
           - host: &host "jellyfin.${SECRET_DOMAIN}"
             paths:

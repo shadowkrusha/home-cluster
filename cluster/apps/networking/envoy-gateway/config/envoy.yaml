@@ -50,7 +50,7 @@ kind: Gateway
 metadata:
   name: envoy-external
   annotations:
-    external-dns.kubernetes.io/target: &hostname external.shadowkkrusha.net
+    external-dns.kubernetes.io/target: &hostname external.shadowkrusha.net
     gatus.home-operations.com/endpoint: |-
       client:
         dns-resolver: tcp://8.8.8.8:53
@@ -60,7 +60,7 @@ spec:
   infrastructure:
     annotations:
       external-dns.kubernetes.io/hostname: *hostname
-      # lbipam.cilium.io/ips: 192.168.69.126
+      metallb.io/loadBalancerIPs: "192.168.86.207"
   listeners:
     - name: http
       protocol: HTTP
@@ -99,8 +99,7 @@ spec:
   infrastructure:
     annotations:
       external-dns.kubernetes.io/hostname: *hostname
-      cert-manager.io/cluster-issuer: "letsencrypt-production"
-      # lbipam.cilium.io/ips: 192.168.69.121
+      metallb.io/loadBalancerIPs: "192.168.86.208"
   listeners:
     - name: http
       protocol: HTTP
