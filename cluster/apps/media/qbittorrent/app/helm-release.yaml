@@ -103,7 +103,7 @@ spec:
 
     persistence:
       config:
-        existingClaim: qbittorrent
+        existingClaim: qbittorrent-ugreen
 
       config-file:
         type: configMap

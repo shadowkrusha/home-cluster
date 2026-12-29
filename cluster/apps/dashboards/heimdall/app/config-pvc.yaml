@@ -13,3 +13,19 @@ spec:
   resources:
     requests:
       storage: 128Mi
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: heimdall-config-ugreen
+  namespace: dashboards
+  labels:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: nfs-ugreen
+  resources:
+    requests:
+      storage: 128Mi
