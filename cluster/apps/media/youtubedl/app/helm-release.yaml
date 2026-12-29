@@ -78,22 +78,22 @@ spec:
 
     persistence:
       config:
-        existingClaim: ytdl-material-claim-appdata
+        existingClaim: ytdl-material-claim-appdata-ugreen
         globalMounts:
           - path: /app/appdata
       audio:
-        existingClaim: ytdl-material-claim-audio
+        existingClaim: ytdl-material-claim-audio-ugreen
         globalMounts:
           - path: /app/audio
       subscriptions:
-        existingClaim: ytdl-material-claim-subscriptions
+        existingClaim: ytdl-material-claim-subscriptions-ugreen
         globalMounts:
           - path: /app/subscriptions
       users:
-        existingClaim: ytdl-material-claim-users
+        existingClaim: ytdl-material-claim-users-ugreen
         globalMounts:
           - path: /users
       video:
-        existingClaim: ytdl-material-claim-video
+        existingClaim: ytdl-material-claim-video-ugreen
         globalMounts:
           - path: /app/video

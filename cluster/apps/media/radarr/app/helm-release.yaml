@@ -92,9 +92,9 @@ spec:
 
     persistence:
       config:
-        existingClaim: radarr
+        existingClaim: radarr-ugreen
       config-cache:
-        existingClaim: radarr-cache
+        existingClaim: radarr-cache-ugreen
         globalMounts:
           - path: /config/MediaCover
       tmp:
