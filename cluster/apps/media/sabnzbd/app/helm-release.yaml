@@ -93,7 +93,7 @@ spec:
     persistence:
       config:
         enabled: true
-        existingClaim: sabnzbd-config
+        existingClaim: sabnzbd-config-ugreen
         globalMounts:
           - path: /config
       media:

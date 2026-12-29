@@ -80,10 +80,10 @@ spec:
 
     persistence:
       config:
-        existingClaim: nzbhydra2-conf
+        existingClaim: nzbhydra2-conf-ugreen
         globalMounts:
           - path: /config
       downloads:
-        existingClaim: nzbhydra2-downloads
+        existingClaim: nzbhydra2-downloads-ugreen
         globalMounts:
           - path: /downloads
