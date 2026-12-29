@@ -75,6 +75,18 @@ spec:
           http:
             port: *port
 
+    route:
+      app:
+        hostnames: ["jellyfin.${SECRET_DOMAIN}"]
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+
     ingress:
       app:
         enabled: true
