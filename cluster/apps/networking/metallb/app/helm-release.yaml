@@ -28,3 +28,9 @@ spec:
   values:
     crds:
       enabled: true
+    prometheus:
+      rbacPrometheus: true
+      serviceAccount: vmagent-victoria-metrics
+      namespace: monitoring
+      serviceMonitor:
+        enabled: true
