@@ -32,9 +32,8 @@ spec:
       create: false
 
     controller:
-      type: daemonset
-      tolerations:
-        - operator: Exists
+      type: deployment
+      replicas: 1
 
     alloy:
       clustering:
