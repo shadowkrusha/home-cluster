@@ -20,12 +20,14 @@ apiVersion: storage.k8s.io/v1
 kind: StorageClass
 metadata:
   name: nfs-ugreen
-provisioner: nfs.csi.k8s.io # Utilizing your active csi-driver-nfs
-volumeBindingMode: Immediate
+provisioner: nfs.csi.k8s.io
 parameters:
-  server: "nas.${SECRET_DOMAIN}"
+  server: "192.168.86.143"
   share: /volume1/k8s-nfs
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
 mountOptions:
-  - nfsvers=3 # Adjust if firmware restrictions enforce nfsvers=3
-  - noatime # Performance optimization
-  - nconnect=16 # Optimizes TCP workload throughput for your cluster
+  - nfsvers=3
+  - hard
+  - noatime
+  - nconnect=16
