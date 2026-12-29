@@ -7,8 +7,4 @@ namespace: networking
 resources:
   - ./dnsendpoint.yaml
   - ./helm-release.yaml
-  # - ./grafanadashboard.yaml
-  # - ./helm-release.yaml
-  # - ./o11y.yaml
-  - ./ocirepository.yaml
   - ./secrets.sops.yaml

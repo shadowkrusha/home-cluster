@@ -1,9 +1,10 @@
 ---
+# yaml-language-server: $schema=https://json.schemastore.org/kustomization
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
   - ./namespace.yaml
-  - kafka-operator
-  - neo4j
-  - redis
+  - ./kafka-operator/ks.yaml
+  - ./neo4j/ks.yaml
+  - ./redis/ks.yaml
   - simple-kafka/ks.yaml
