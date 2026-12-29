@@ -29,3 +29,35 @@ spec:
     requests:
       storage: 10Gi
   storageClassName: nfs-csi
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: wordpress-data-ugreen
+  namespace: wordpress
+  labels:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: nfs-ugreen
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: database-data-ugreen
+  namespace: wordpress
+  labels:
+    kustomize.toolkit.fluxcd.io/prune: disabled
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 10Gi
+  storageClassName: nfs-ugreen

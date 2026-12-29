@@ -106,10 +106,10 @@ spec:
 
     persistence:
       config:
-        existingClaim: adguard-home-conf
+        existingClaim: adguard-home-conf-ugreen
         globalMounts:
           - path: /opt/adguardhome/conf
       data:
-        existingClaim: adguard-home-work
+        existingClaim: adguard-home-work-ugreen
         globalMounts:
           - path: /opt/adguardhome/work
