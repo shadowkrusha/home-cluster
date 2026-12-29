@@ -33,7 +33,7 @@ spec:
             env:
               TZ: "Australia/Perth"
             probes:
-              liveness: &probes
+              liveness:
                 enabled: true
                 custom: true
                 spec:
@@ -41,16 +41,26 @@ spec:
                     path: /health
                     port: &port 8096
                   initialDelaySeconds: 0
+                  periodSeconds: 15
+                  timeoutSeconds: 10
+                  failureThreshold: 6
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  httpGet:
+                    path: /System/Info/Public
+                    port: *port
+                  initialDelaySeconds: 0
                   periodSeconds: 10
-                  timeoutSeconds: 30
+                  timeoutSeconds: 10
                   failureThreshold: 3
-              readiness: *probes
               startup:
                 enabled: true
                 custom: true
                 spec:
                   httpGet:
-                    path: /health
+                    path: /System/Info/Public
                     port: *port
                   periodSeconds: 5
                   timeoutSeconds: 5
