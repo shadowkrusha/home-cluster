@@ -24,6 +24,7 @@ resources:
   - mojo2600-charts.yaml
   - neo4j-charts.yaml
   - strimzi-charts.yaml
+  - victoriametrics-charts.yaml
   - yael-tramier-charts.yaml
   - ytdl-material-charts.yaml
   - z2jh-charts.yaml

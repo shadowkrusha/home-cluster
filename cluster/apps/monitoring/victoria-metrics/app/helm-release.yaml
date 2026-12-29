@@ -1,0 +1,117 @@
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/helm.toolkit.fluxcd.io/helmrelease_v2.json
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: victoria-metrics
+  namespace: monitoring
+spec:
+  interval: 30m
+  chart:
+    spec:
+      # renovate: registryUrl=https://victoriametrics.github.io/helm-charts/
+      chart: victoria-metrics-k8s-stack
+      version: 0.102.0
+      sourceRef:
+        kind: HelmRepository
+        name: victoriametrics-charts
+        namespace: flux-system
+  maxHistory: 3
+  install:
+    createNamespace: true
+    crds: CreateReplace
+    remediation:
+      retries: 3
+  upgrade:
+    crds: CreateReplace
+    cleanupOnFail: true
+    remediation:
+      retries: 3
+  uninstall:
+    keepHistory: false
+  values:
+    fullnameOverride: victoria-metrics
+
+    victoria-metrics-operator:
+      enabled: true
+      crds:
+        plain: true
+        cleanup:
+          enabled: false
+
+    grafana:
+      enabled: false
+
+    alertmanager:
+      enabled: false
+
+    vmalert:
+      enabled: false
+
+    defaultRules:
+      create: false
+
+    defaultDatasources:
+      victoriametrics:
+        datasources: []
+
+    defaultDashboards:
+      enabled: true
+      labels:
+        grafana_dashboard: "1"
+
+    vmsingle:
+      enabled: true
+      spec:
+        port: "8428"
+        retentionPeriod: "14d"
+        storage:
+          accessModes:
+            - ReadWriteOnce
+          storageClassName: local-path
+          resources:
+            requests:
+              storage: 10Gi
+        resources:
+          requests:
+            cpu: 50m
+            memory: 256Mi
+          limits:
+            memory: 1Gi
+
+    vmagent:
+      enabled: true
+      rbac:
+        namespaced: false
+      spec:
+        port: "8429"
+        selectAllByDefault: true
+        scrapeInterval: 30s
+        resources:
+          requests:
+            cpu: 50m
+            memory: 128Mi
+          limits:
+            memory: 512Mi
+
+    kubeControllerManager:
+      enabled: false
+    kubeScheduler:
+      enabled: false
+    kubeProxy:
+      enabled: false
+    kubeEtcd:
+      enabled: false
+
+    kubelet:
+      enabled: true
+    kubeApiServer:
+      enabled: true
+    coreDns:
+      enabled: true
+    kube-state-metrics:
+      enabled: true
+    prometheus-node-exporter:
+      enabled: true
+      tolerations:
+        - operator: Exists
