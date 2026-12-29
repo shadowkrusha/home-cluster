@@ -7,7 +7,7 @@ metadata:
   namespace: monitoring
 spec:
   hostnames:
-    - "influxdb2.${SECRET_DOMAIN}"
+    - "influxdb2.shadowkrusha.net"
   parentRefs:
     - name: envoy-internal
       namespace: networking
