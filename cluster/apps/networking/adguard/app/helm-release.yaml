@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: adguard/adguardhome
-              tag: v0.107.33
+              tag: v0.107.80
               pullPolicy: IfNotPresent
             env:
               TZ: "Australia/Perth"
