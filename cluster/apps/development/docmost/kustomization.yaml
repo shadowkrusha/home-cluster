@@ -5,3 +5,4 @@ kind: Kustomization
 namespace: development
 resources:
   - ./helm-release.yaml
+  - ./httproute.yaml

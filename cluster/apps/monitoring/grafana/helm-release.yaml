@@ -28,6 +28,8 @@ spec:
     keepHistory: false
 
   values:
+    replicas: 1
+
     image:
       pullPolicy: IfNotPresent
 
@@ -79,7 +81,7 @@ spec:
         datasources:
           - name: Loki
             type: loki
-            access: browser
+            access: proxy
             orgId: 1
             uid: loki
             url: http://loki-gateway.monitoring.svc.cluster.local

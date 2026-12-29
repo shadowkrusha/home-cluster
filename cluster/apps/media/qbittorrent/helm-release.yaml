@@ -82,6 +82,18 @@ spec:
             port: *torrentPort
             protocol: TCP
 
+    route:
+      app:
+        hostnames: ["qbittorrent.${SECRET_DOMAIN}"]
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+
     ingress:
       app:
         enabled: true

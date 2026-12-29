@@ -77,6 +77,19 @@ spec:
         ports:
           http:
             port: *port
+
+    route:
+      app:
+        hostnames: ["radarr.${SECRET_DOMAIN}"]
+        parentRefs:
+          - name: envoy-internal
+            namespace: networking
+            sectionName: https
+        rules:
+          - backendRefs:
+              - identifier: app
+                port: *port
+
     ingress:
       app:
         enabled: true
@@ -91,20 +104,6 @@ spec:
                 service:
                   identifier: app
                   port: http
-        # ingress:
-        #   main:
-        #     enabled: true
-        #     className: "traefik"
-        #     annotations:
-        #       cert-manager.io/cluster-issuer: "letsencrypt-production"
-        #       traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-        #     hosts:
-        #       - host: &host "radarr.${SECRET_DOMAIN}"
-        #         paths:
-        #           - path: /
-        #             service:
-        #               name: main
-        #               port: http
         tls:
           - hosts:
               - *host

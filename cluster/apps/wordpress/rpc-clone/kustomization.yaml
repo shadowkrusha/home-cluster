@@ -4,4 +4,5 @@ kind: Kustomization
 resources:
   - config-pvc.yaml
   - helm-release.yaml
+  - httproute.yaml
   - secrets.sops.yaml
