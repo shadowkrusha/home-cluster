@@ -76,24 +76,6 @@ spec:
               - identifier: app
                 port: *port
 
-    ingress:
-      app:
-        className: "traefik"
-        annotations:
-          cert-manager.io/cluster-issuer: "letsencrypt-production"
-          traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-        hosts:
-          - host: &host "heimdall.${SECRET_DOMAIN}"
-            paths:
-              - path: /
-                service:
-                  identifier: app
-                  port: http
-        tls:
-          - hosts:
-              - *host
-            secretName: "heimdall-${SECRET_DOMAIN//./-}-tls"
-
     persistence:
       config:
         existingClaim: heimdall-config

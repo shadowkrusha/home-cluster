@@ -30,11 +30,4 @@ spec:
         StorageClass: nfs-csi
 
     ingress:
-      enabled: true
-      ingressClassName: "traefik"
-      annotations:
-        cert-manager.io/cluster-issuer: "letsencrypt-production"
-        traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-      hostname: "influxdb2.${SECRET_DOMAIN}"
-      tls: true
-      secretName: "influxdb2-${SECRET_DOMAIN//./-}-tls"
+      enabled: false

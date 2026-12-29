@@ -23,17 +23,7 @@ spec:
         annotations:
           metallb.universe.tf/loadBalancerIPs: 192.168.86.204
     ingress:
-      enabled: true
-      ingressClassName: "traefik"
-      annotations:
-        cert-manager.io/cluster-issuer: "letsencrypt-production"
-        traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-      hosts:
-        - &host "jupyter-ir.${SECRET_DOMAIN}"
-      tls:
-        - hosts:
-            - *host
-          secretName: "jupyter-ir-${SECRET_DOMAIN//./-}-tls"
+      enabled: false
     scheduling:
       userPods:
         nodeAffinity:
