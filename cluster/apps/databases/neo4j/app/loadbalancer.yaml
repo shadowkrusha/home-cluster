@@ -31,7 +31,6 @@ spec:
       targetPort: 7687
       name: tcp-bolt
 
-
   selector:
     app: "my-standalone"
     helm.neo4j.com/clustering: "false"
