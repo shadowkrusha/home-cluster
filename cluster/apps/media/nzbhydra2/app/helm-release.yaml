@@ -30,7 +30,7 @@ spec:
           app:
             image:
               repository: linuxserver/nzbhydra2
-              tag: "9.6.0"
+              tag: "9.7.0"
               pullPolicy: IfNotPresent
             env:
               TZ: "Australia/Perth"
